@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dockbench"
+version = "0.2.0"
+description = "TCR-pMHC docking benchmark (reconstruction + real-vs-decoy discrimination) on kinapse."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scikit-learn", "scipy"]
+
+# kinapse (annotation/geometry/scoring/structural) must be importable in the active
+# env; metrics import it lazily so dockbench imports without it. cif->pdb uses gemmi.
+[project.optional-dependencies]
+structure = ["gemmi", "biotite", "biopython"]
+notebook = ["matplotlib", "seaborn", "jupyter"]
+
+[tool.setuptools.packages.find]
+include = ["dockbench*"]

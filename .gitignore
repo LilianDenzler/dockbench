@@ -1,0 +1,12 @@
+# generated outputs (regenerable from ATLAS via dockbench.build_dataset / evaluate)
+data/
+results/
+_pdb_cache/
+# python
+*.egg-info/
+__pycache__/
+*.pyc
+build/
+.ipynb_checkpoints/
+figures/
+notebooks/figures/
